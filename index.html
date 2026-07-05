@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSync Hub | Professional Network Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #0a66c2;
+            --primary-hover: #004182;
+            --card-bg: #ffffff;
+            --text-main: #191919;
+            --text-muted: #666666;
+            --border-color: #e0e0e0;
+            --radius-main: 10px;
+            --transition: all 0.25s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Decent, soft aur high-end blurred geometric corporate network grid */
+            background-image: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            padding-bottom: 60px;
+        }
+
+        /* Top Navigation Header Framework (Clean without Search Bar) */
+        .navbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 14px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1128px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 0 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        /* Multi-Column Responsive App Grid Layout */
+        .app-layout {
+            max-width: 1128px;
+            margin: 24px auto;
+            display: grid;
+            grid-template-columns: 225px 1fr 290px;
+            gap: 24px;
+            padding: 0 24px;
+        }
+
+        @media (max-width: 992px) {
+            .app-layout {
+                grid-template-columns: 1fr;
+            }
+            .sidebar-left, .sidebar-right {
+                display: none;
+            }
+        }
+
+        /* Card Structural Component Base */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius-main);
+            border: 1px solid var(--border-color);
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Profile Left Sidebar Custom Blueprint Layout */
+        .profile-card {
+            text-align: center;
+            padding-bottom: 16px;
+        }
+
+        .cover-photo {
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #004182 100%);
+        }
+
+        .avatar-placeholder {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background-color: #e0e0e0;
+            border: 2px solid white;
+            margin: -36px auto 10px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 28px;
+        }
+
+        .profile-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .profile-headline {
+            font-size: 12px;
+            color: var(--text-muted);
+            padding: 4px 12px 12px 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        
+        .stats-row span strong {
+            color: var(--primary-color);
+        }
+
+        /* Modern Post Publisher Styling Block */
+        .publisher {
+            padding: 16px;
+        }
+
+        .pub-input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .pub-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: white;
+        }
+
+        .publisher textarea {
+            width: 100%;
+            height: 50px;
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 14px 20px;
+            resize: none;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .publisher textarea:focus {
+            border-color: var(--primary-color);
+            height: 85px;
+            border-radius: var(--radius-main);
+        }
+
+        /* Post Media Type Attachment Preview Panel */
+        .media-preview-badge {
+            display: none;
+            background-color: #edf3f8;
+            border: 1px dashed var(--primary-color);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-bottom: 12px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .pub-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f3f2ef;
+            padding-top: 12px;
+        }
+
+        .media-triggers {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Hidden Real File Input Nodes */
+        .hidden-file-input {
+            display: none;
+        }
+
+        .trigger-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .trigger-btn:hover { background-color: #f3f2ef; }
+        .trigger-btn.img i { color: #378fe9; }
+        .trigger-btn.vid i { color: #5f9b41; }
+        .trigger-btn.doc i { color: #e7a33e; }
+
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+
+        .btn-submit:hover { background-color: var(--primary-hover); }
+
+        .feed-filter {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .feed-filter hr {
+            flex: 1;
+            border: none;
+            border-top: 1px solid var(--border-color);
+        }
+        .feed-filter span {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 4px 10px;
+            border-radius: 12px;
+            margin-left: 8px;
+        }
+
+        /* High Fidelity Post Card Node Architecture */
+        .post-node {
+            padding: 16px;
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .post-author-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .author-details h4 {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .author-details p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .follow-action-btn {
+            background: none;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .follow-action-btn:hover {
+            background-color: #f3f2ef;
+        }
+
+        .follow-action-btn.connected {
+            border-color: #057642;
+            color: #057642;
+        }
+
+        .post-body-content {
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            white-space: pre-wrap;
+        }
+
+        /* Rendered Attachment Elements Module Styling */
+        .post-attachment-frame {
+            margin-bottom: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            background-color: #000;
+        }
+        .post-attachment-frame img {
+            width: 100%;
+            height: auto;
+            max-height: 380px;
+            object-fit: contain;
+            display: block;
+            background-color: #f8f9fa;
+        }
+        .post-attachment-frame video {
+            width: 100%;
+            max-height: 380px;
+            display: block;
+        }
+        .post-attachment-frame .doc-box {
+            background-color: #f8f9fa;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .post-attachment-frame .doc-box a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .post-attachment-frame .doc-box a:hover {
+            text-decoration: underline;
+        }
+
+        .social-counters {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            border-bottom: 1px solid #f3f2ef;
+        }
+
+        .interaction-engine {
+            display: flex;
+            justify-content: space-around;
+            padding: 4px 0;
+            margin-bottom: 8px;
+        }
+
+        .engine-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .engine-btn:hover { background-color: #f3f2ef; }
+
+        .engine-btn.active-liked {
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Nested Commentary Interface Block */
+        .commentary-box {
+            background-color: #f8f9fa;
+            border-radius: var(--radius-main);
+            padding: 12px;
+            margin-top: 8px;
+        }
+
+        .comment-composer {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .comment-composer input {
+            flex: 1;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 8px 16px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .comment-composer button {
+            background-color: transparent;
+            border: none;
+            color: var(--primary-color);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 0 8px;
+        }
+
+        .comment-node {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            align-items: flex-start;
+        }
+
+        .comment-bubble {
+            background-color: #edf3f8;
+            padding: 8px 12px;
+            border-radius: 0 12px 12px 12px;
+            font-size: 13px;
+            max-width: 90%;
+        }
+
+        .comment-bubble strong {
+            display: block;
+            font-size: 12px;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <i class="fa-solid fa-code-branch"></i> DevSync Hub
+            </a>
+        </div>
+    </nav>
+
+    <main class="app-layout">
+        
+        <aside class="sidebar-left">
+            <div class="card profile-card">
+                <div class="cover-photo"></div>
+                <div class="avatar-placeholder">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div class="profile-name">Sana Mehar</div>
+                <div class="profile-headline">Full Stack Engineering Intern</div>
+                
+                <div class="stats-row" style="border-bottom: 1px solid var(--border-color);">
+                    <span>Profile views</span>
+                    <span><strong>142</strong></span>
+                </div>
+                <div class="stats-row">
+                    <span>Connections</span>
+                    <span><strong>512</strong></span>
+                </div>
+            </div>
+        </aside>
+
+        <section class="feed-stream">
+            
+            <div class="card publisher">
+                <div class="pub-input-group">
+                    <div class="pub-avatar"><i class="fa-solid fa-user-tie"></i></div>
+                    <textarea id="post-text" placeholder="Share an insight, project update, or learning milestones..."></textarea>
+                </div>
+
+                <input type="file" id="input-image" class="hidden-file-input" accept="image/*" onchange="handleFileSelection('image', this)">
+                <input type="file" id="input-video" class="hidden-file-input" accept="video/*" onchange="handleFileSelection('video', this)">
+                <input type="file" id="input-document" class="hidden-file-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx" onchange="handleFileSelection('document', this)">
+
+                <div id="media-preview-box" class="media-preview-badge">
+                    <span><i class="fa-solid fa-paperclip" style="color: var(--primary-color);"></i> <span id="media-attachment-name">File metadata attached</span></span>
+                    <i class="fa-solid fa-xmark" onclick="clearMediaAttachment()" style="cursor:pointer; color:red;"></i>
+                </div>
+
+                <div class="pub-actions">
+                    <div class="media-triggers">
+                        <button onclick="document.getElementById('input-image').click()" class="trigger-btn img"><i class="fa-solid fa-image"></i> Media</button>
+                        <button onclick="document.getElementById('input-video').click()" class="trigger-btn vid"><i class="fa-solid fa-video"></i> Video</button>
+                        <button onclick="document.getElementById('input-document').click()" class="trigger-btn doc"><i class="fa-solid fa-file-lines"></i> Document</button>
+                    </div>
+                    <button onclick="createPost()" class="btn-submit">Publish Post</button>
+                </div>
+            </div>
+
+            <div class="feed-filter">
+                <hr> <span>Sort by: <strong>Recent Insights</strong></span>
+            </div>
+
+            <div id="posts-feed"></div>
+
+        </section>
+
+        <aside class="sidebar-right">
+            <div class="card" style="padding: 16px;">
+                <h3 style="font-size: 14px; font-weight: 600; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+                    Add to your feed <i class="fa-solid fa-circle-info" style="color: var(--text-muted); font-size: 12px;"></i>
+                </h3>
+                <div style="display: flex; flex-direction: column; gap: 14px;">
+                    <div style="display: flex; gap: 10px; align-items: center;">
+                        <div style="width:36px; height:36px; border-radius:50%; background:var(--primary-color); display:flex; align-items:center; justify-content:center; color:white; font-size:12px;"><i class="fa-solid fa-building"></i></div>
+                        <div style="flex:1;">
+                            <h4 style="font-size:13px; font-weight:600;">Global Tech Network</h4>
+                            <p style="font-size:11px; color:var(--text-muted);">Company • Tech Network</p>
+                        </div>
+                        <button onclick="toggleFollow('global_network', this)" class="follow-action-btn"><i class="fa-solid fa-plus"></i> Follow</button>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <script>
+        // Global State Array for tracking posts locally
+        let localPostsArray = [];
+
+        let currentPostMediaType = 'text';
+        let currentPostMediaDataUrl = null; 
+        let currentPostFileName = '';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            localPostsArray = getFallbackMockDataGrid();
+            loadPostsFromServer();
+        });
+
+        function loadPostsFromServer() {
+            fetch('/api/posts')
+                .then(response => response.json())
+                .then(data => {
+                    localPostsArray = data;
+                    renderPosts(localPostsArray);
+                })
+                .catch(error => {
+                    console.error('API Pipeline sandbox loop tracking active.');
+                    renderPosts(localPostsArray);
+                });
+        }
+
+        // PC File Explorer handling
+        function handleFileSelection(type, inputElement) {
+            const file = inputElement.files[0];
+            if (!file) return;
+
+            currentPostMediaType = type;
+            currentPostFileName = file.name;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentPostMediaDataUrl = e.target.result;
+                document.getElementById('media-attachment-name').innerText = `${type.toUpperCase()}: ${file.name}`;
+                document.getElementById('media-preview-box').style.display = 'flex';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearMediaAttachment() {
+            currentPostMediaType = 'text';
+            currentPostMediaDataUrl = null;
+            currentPostFileName = '';
+            document.getElementById('input-image').value = '';
+            document.getElementById('input-video').value = '';
+            document.getElementById('input-document').value = '';
+            document.getElementById('media-preview-box').style.display = 'none';
+        }
+
+        function createPost() {
+            let postTextArea = document.getElementById("post-text");
+            let text = postTextArea.value.trim();
+
+            if (text === "" && !currentPostMediaDataUrl) {
+                alert("Please add text or select a valid document payload first!");
+                return;
+            }
+
+            let newPostObject = {
+                id: "post_" + Date.now(),
+                authorId: "sana112",
+                authorName: "Sana Mehar (You)",
+                authorHeadline: "Full Stack Engineering Intern",
+                content: text,
+                mediaType: currentPostMediaType,
+                mediaUrl: currentPostMediaDataUrl, 
+                fileName: currentPostFileName,
+                likes: 0,
+                comments: [],
+                isLikedByMe: false,
+                isFollowingAuthor: true
+            };
+
+            fetch('/api/posts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newPostObject)
+            })
+            .then(response => response.json())
+            .then(data => {
+                postTextArea.value = "";
+                clearMediaAttachment();
+                loadPostsFromServer();
+            })
+            .catch(error => {
+                localPostsArray.unshift(newPostObject);
+                renderPosts(localPostsArray);
+                
+                postTextArea.value = "";
+                clearMediaAttachment();
+            });
+        }
+
+        function likePost(postId) {
+            let targetPost = localPostsArray.find(p => p.id === postId);
+            
+            if (targetPost) {
+                if (targetPost.isLikedByMe) {
+                    targetPost.likes = Math.max(0, targetPost.likes - 1);
+                    targetPost.isLikedByMe = false;
+                } else {
+                    targetPost.likes = (targetPost.likes || 0) + 1;
+                    targetPost.isLikedByMe = true;
+                }
+                renderPosts(localPostsArray);
+            }
+
+            fetch(`/api/posts/${postId}/like`, { method: 'POST' }).catch(e => {});
+        }
+
+        function toggleFollow(targetUserId, elementButton) {
+            if(elementButton.classList.contains('connected')) {
+                elementButton.innerHTML = `<i class="fa-solid fa-plus"></i> Connect`;
+                elementButton.classList.remove('connected');
+            } else {
+                elementButton.innerHTML = `<i class="fa-solid fa-check"></i> Connected`;
+                elementButton.classList.add('connected');
+            }
+            fetch(`/api/users/${targetUserId}/follow`, { method: 'POST' }).catch(e => {});
+        }
+
+        function addComment(postId) {
+            let commentInput = document.getElementById("comment-input-" + postId);
+            let commentText = commentInput.value.trim();
+
+            if (commentText === "") return;
+
+            let targetPost = localPostsArray.find(p => p.id === postId);
+            if (targetPost) {
+                if (!targetPost.comments) targetPost.comments = [];
+                targetPost.comments.push({ userId: "sana112", text: commentText });
+                renderPosts(localPostsArray);
+            }
+
+            commentInput.value = "";
+            fetch(`/api/posts/${postId}/comment`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text: commentText })
+            }).catch(e => {});
+        }
+
+        function sharePost(postId, postText) {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'DevSync Hub Update',
+                    text: postText || 'Check out this professional post update!',
+                    url: window.location.href
+                }).catch((err) => console.log(err));
+            } else {
+                let dummyInput = document.createElement("input");
+                document.body.appendChild(dummyInput);
+                dummyInput.value = window.location.href;
+                dummyInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(dummyInput);
+                alert("Platform Post URL copied to clipboard loop successfully!");
+            }
+        }
+
+        function renderPosts(postsList) {
+            let feed = document.getElementById("posts-feed");
+            feed.innerHTML = '';
+
+            postsList.forEach(post => {
+                let commentsHTML = "";
+                if(post.comments) {
+                    post.comments.forEach(comment => {
+                        let textStr = (typeof comment === 'object') ? comment.text : comment;
+                        let userStr = (typeof comment === 'object' && comment.userId) ? comment.userId : "Network User";
+                        commentsHTML += `
+                            <div class="comment-node">
+                                <div style="width:28px; height:28px; border-radius:50%; background-color:var(--primary-color); display:flex; align-items:center; justify-content:center; font-size:10px; color:white;"><i class="fa-solid fa-user"></i></div>
+                                <div class="comment-bubble">
+                                    <strong>@${userStr}</strong>
+                                    ${textStr}
+                                </div>
+                            </div>`;
+                    });
+                }
+
+                let attachmentHTML = "";
+                if (post.mediaUrl) {
+                    if (post.mediaType === 'image') {
+                        attachmentHTML = `<div class="post-attachment-frame"><img src="${post.mediaUrl}" alt="Graphics Preview"></div>`;
+                    } else if (post.mediaType === 'video') {
+                        attachmentHTML = `<div class="post-attachment-frame"><video controls><source src="${post.mediaUrl}"></video></div>`;
+                    } else if (post.mediaType === 'document') {
+                        let displayName = post.fileName || "Attached Asset Document";
+                        attachmentHTML = `<div class="post-attachment-frame"><div class="doc-box"><i class="fa-solid fa-file-pdf" style="color:red; font-size:24px;"></i> <a href="${post.mediaUrl}" download="${displayName}"><strong>Download Asset File:</strong> ${displayName}</a></div></div>`;
+                    }
+                }
+
+                let likeBtnClass = post.isLikedByMe ? "engine-btn active-liked" : "engine-btn";
+                let followBtnText = post.isFollowingAuthor ? `<i class="fa-solid fa-check"></i> Connected` : `<i class="fa-solid fa-plus"></i> Connect`;
+                let followClass = post.isFollowingAuthor ? "follow-action-btn connected" : "follow-action-btn";
+
+                let postHTML = `
+                    <div class="card post-node">
+                        <div class="post-header">
+                            <div class="post-author-meta">
+                                <div style="width:40px; height:40px; border-radius:50%; background-color:#666; display:flex; align-items:center; justify-content:center; color:white; font-size:16px;"><i class="fa-solid fa-circle-user"></i></div>
+                                <div class="author-details">
+                                    <h4>${post.authorName || 'Corporate Node'}</h4>
+                                    <p>${post.authorHeadline || 'Tech Platform Contributor'}</p>
+                                </div>
+                            </div>
+                            <button onclick="toggleFollow('${post.authorId || 'corp_node'}', this)" class="${followClass}">${followBtnText}</button>
+                        </div>
+                        
+                        <div class="post-body-content">${post.content}</div>
+                        
+                        ${attachmentHTML}
+                        
+                        <div class="social-counters">
+                            <span><i class="fa-solid fa-thumbs-up" style="color:var(--primary-color);"></i> ${post.likes} Likes</span>
+                            <span>${post.comments ? post.comments.length : 0} Comments</span>
+                        </div>
+                        
+                        <div class="interaction-engine">
+                            <button onclick="likePost('${post.id}')" class="${likeBtnClass}"><i class="fa-regular fa-thumbs-up"></i> Like</button>
+                            <button class="engine-btn" onclick="document.getElementById('comment-input-${post.id}').focus()"><i class="fa-regular fa-comment-dots"></i> Comment</button>
+                            <button onclick="sharePost('${post.id}', '${post.content.replace(/'/g, "\\'")}')" class="engine-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                        </div>
+
+                        <div class="commentary-box">
+                            <div class="comment-composer">
+                                <input type="text" id="comment-input-${post.id}" placeholder="Add a comment...">
+                                <button onclick="addComment('${post.id}')"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                            <div class="comments-container">${commentsHTML}</div>
+                        </div>
+                    </div>`;
+                feed.innerHTML += postHTML;
+            });
+        }
+
+        function getFallbackMockDataGrid() {
+            return [
+                {
+                    id: "mock_1",
+                    authorId: "corp_node",
+                    authorName: "Corporate Engineering Node",
+                    authorHeadline: "System Network Administrator Cluster",
+                    content: "Successfully verified Advanced Domain Services (ADDS) structural implementation parameters across all local sandbox units.",
+                    mediaType: "document",
+                    mediaUrl: "#",
+                    fileName: "sana112_maira132_SNA_project_report.pdf",
+                    likes: 42,
+                    comments: [{userId: "sana112", text: "Verified local storage configurations look completely solid."}],
+                    isLikedByMe: true,
+                    isFollowingAuthor: true
+                }
+            ];
+        }
+    </script>
+</body>
+</html>
